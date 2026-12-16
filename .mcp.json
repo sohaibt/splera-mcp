@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "splera": {
+      "command": "npx",
+      "args": ["-y", "splera-mcp@0.1.6"],
+      "env": {
+        "SPLERA_API_KEY": "${user_config.api_key}",
+        "SPLERA_CLIENT": "claude-code-plugin"
+      }
+    }
+  }
+}

@@ -43,7 +43,24 @@ Go to [splera.ai/mcp/setup](https://splera.ai/mcp/setup) (one-click key + pre-fi
 | **Zed** | `~/.config/zed/settings.json` (`context_servers` block) | Edit JSON |
 | **Replit Agent** | Not supported in v1 (cloud-hosted, can't load local stdio MCP) | — |
 
-#### Claude Code
+#### Claude Code plugin
+
+The plugin adds this MCP server plus an `ab-test` skill that walks the agent through create, install, results and ship. In Claude Code:
+
+```
+/plugin install splera --marketplace sohaibt/splera-mcp
+```
+
+Or from a terminal:
+
+```bash
+claude plugin marketplace add sohaibt/splera-mcp
+claude plugin install splera@splera
+```
+
+Then, in Claude Code, run `/plugin configure splera@splera` and paste your `splera_live_` key. Restart Claude Code. Run the same command to change the key later.
+
+#### Claude Code (MCP only)
 
 ```bash
 claude mcp add -s user splera -e SPLERA_API_KEY=splera_live_your_key_here -- npx -y splera-mcp@latest
@@ -133,7 +150,7 @@ The MCP config isn't being read. Check that (1) you edited the right file for yo
 
 ### `SPLERA_API_KEY not set` / `SPLERA_API_KEY_MISSING` on every call
 
-The server starts without a key (so your agent still lists the tools), but every call fails until the key is set. The `env` block in your MCP config is missing or malformed. The key must start with `splera_live_`. Re-check the examples above.
+The server starts without a key (so your agent still lists the tools), but every call fails until the key is set. The `env` block in your MCP config is missing or malformed. The key must start with `splera_live_`. Re-check the examples above. With the Claude Code plugin, run `/plugin configure splera@splera` in Claude Code and paste the key.
 
 ### 401 / `SPLERA_INVALID_API_KEY` on every call
 
@@ -171,7 +188,7 @@ Create a new A/B test. Returns the experiment ID, variant IDs, and an SDK instal
 
 **Required:** `name` (3-80 chars), `hypothesis` (10-500 chars), `variants` (2-5 items, control first), `metrics` (1-5 items, each with `name` + `event_name`).
 
-**Optional:** `decision_mode` (`quick_decision` / `rigorous` / `bandit`, default `quick_decision`), `platform` (`replit` / `lovable` / `bolt` / `claude_design` / `other`, default `other`).
+**Optional:** `decision_mode` (`quick_decision` / `rigorous` / `bandit`, default `quick_decision`), `platform` (`replit` / `lovable` / `bolt` / `other`, default `other`).
 
 **Example prompt:**
 

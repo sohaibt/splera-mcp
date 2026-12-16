@@ -18,6 +18,7 @@ vi.mock('../config.js', async () => {
     loadConfig: () => ({
       apiKey: 'splera_live_test',
       apiUrl: 'https://api.test',
+      client: 'claude-code-plugin',
     }),
   };
 });
@@ -84,6 +85,7 @@ describe('apiFetch', () => {
       expect(headers.Authorization).toBe('Bearer splera_live_test');
       expect(headers['Content-Type']).toBe('application/json');
       expect(headers['X-Splera-MCP-Version']).toBe(CURRENT_MCP_VERSION);
+      expect(headers['X-Splera-Client']).toBe('claude-code-plugin');
     });
 
     it('merges caller-supplied headers with defaults', async () => {

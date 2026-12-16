@@ -1,13 +1,14 @@
 import { loadConfig, isBelow, CURRENT_MCP_VERSION } from './config.js';
 import { SpleraError, httpStatusToSpleraCode, HINTS } from './errors.js';
 
-const { apiKey, apiUrl } = loadConfig();
+const { apiKey, apiUrl, client } = loadConfig();
 
 /**
  * HTTPS fetch wrapper.
  *
  * Responsibilities:
- *   1. Adds Authorization: Bearer <key> header automatically.
+ *   1. Adds Authorization: Bearer <key> header automatically, plus
+ *      X-Splera-Client when SPLERA_CLIENT is set (the Claude Code plugin sets it).
  *   2. Honors X-Splera-MCP-Min-Version header — if the server tells us
  *      we're below the minimum supported client, we throw a clean
  *      SpleraError with the upgrade hint instead of a confusing schema error.
@@ -31,6 +32,7 @@ export async function apiFetch<T>(
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`,
       'X-Splera-MCP-Version': CURRENT_MCP_VERSION,
+      ...(client ? { 'X-Splera-Client': client } : {}),
       ...init.headers,
     },
   });

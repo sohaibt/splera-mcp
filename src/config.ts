@@ -12,6 +12,8 @@
 export interface Config {
   apiKey: string;
   apiUrl: string;
+  /** Sent as X-Splera-Client; the API keeps it only if it is on its allowlist. */
+  client: string;
 }
 
 export function loadConfig(): Config {
@@ -20,7 +22,8 @@ export function loadConfig(): Config {
     console.error(
       'splera-mcp: SPLERA_API_KEY not set.\n' +
         'Generate a key at https://splera.ai/mcp/setup.\n' +
-        'Your MCP config env block should look like:\n' +
+        'Claude Code plugin: run `/plugin configure splera@splera` in Claude Code and paste the key.\n' +
+        'Otherwise, set SPLERA_API_KEY in your MCP config env block:\n' +
         '  { "splera": { "command": "npx", "args": ["-y", "splera-mcp@latest"], ' +
         '"env": { "SPLERA_API_KEY": "splera_live_..." } } }\n' +
         'Starting anyway: tools will list, but every call fails until the key is set.'
@@ -45,7 +48,7 @@ export function loadConfig(): Config {
     process.exit(1);
   }
 
-  return { apiKey: apiKey ?? '', apiUrl: parsed.origin };
+  return { apiKey: apiKey ?? '', apiUrl: parsed.origin, client: process.env.SPLERA_CLIENT ?? '' };
 }
 
 /**
@@ -66,4 +69,4 @@ export function isBelow(current: string, minimum: string): boolean {
   return false;
 }
 
-export const CURRENT_MCP_VERSION = '0.1.5';
+export const CURRENT_MCP_VERSION = '0.1.6';

@@ -1,0 +1,17 @@
+{
+  "name": "splera",
+  "description": "Splera's Claude Code plugin: create, read and ship A/B tests from your agent.",
+  "owner": {
+    "name": "Splera",
+    "email": "team@splera.app",
+    "url": "https://splera.ai"
+  },
+  "plugins": [
+    {
+      "name": "splera",
+      "source": "./",
+      "description": "Create an A/B test, add the SDK, read Bayesian results, and ship the winner from Claude Code.",
+      "category": "development"
+    }
+  ]
+}

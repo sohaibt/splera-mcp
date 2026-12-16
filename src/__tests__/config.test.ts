@@ -17,6 +17,7 @@ describe('loadConfig', () => {
     // Clean slate — individual tests opt in to the env vars they need.
     delete process.env.SPLERA_API_KEY;
     delete process.env.SPLERA_API_URL;
+    delete process.env.SPLERA_CLIENT;
 
     exitSpy = vi
       .spyOn(process, 'exit')
@@ -123,6 +124,15 @@ describe('loadConfig', () => {
     expect(cfg.apiUrl).toBe('https://splera.app');
   });
 
+  it('reads SPLERA_CLIENT (empty when unset) and points plugin users at plugin configure', () => {
+    expect(loadConfig().client).toBe('');
+    expect(errorSpy).toHaveBeenCalledWith(
+      expect.stringContaining('/plugin configure splera@splera')
+    );
+    process.env.SPLERA_CLIENT = 'claude-code-plugin';
+    expect(loadConfig().client).toBe('claude-code-plugin');
+  });
+
   it('returns the parsed apiKey verbatim on the happy path', () => {
     process.env.SPLERA_API_KEY = 'splera_live_XYZ123';
     process.env.SPLERA_API_URL = 'https://splera.app';
@@ -176,5 +186,21 @@ describe('version parity', () => {
     expect(CURRENT_MCP_VERSION).toBe(pkg.version);
     expect(server.version).toBe(pkg.version);
     expect(server.packages[0]?.version).toBe(pkg.version);
+  });
+
+  it('keeps the Claude Code plugin on the same version and npx pin', () => {
+    const pkg = JSON.parse(
+      readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
+    ) as { version: string };
+    const plugin = JSON.parse(
+      readFileSync(new URL('../../.claude-plugin/plugin.json', import.meta.url), 'utf8')
+    ) as { version: string };
+    const mcp = JSON.parse(
+      readFileSync(new URL('../../.mcp.json', import.meta.url), 'utf8')
+    ) as { mcpServers: { splera: { args: string[]; env: Record<string, string> } } };
+
+    expect(plugin.version).toBe(pkg.version);
+    expect(mcp.mcpServers.splera.args).toContain(`splera-mcp@${pkg.version}`);
+    expect(mcp.mcpServers.splera.env.SPLERA_CLIENT).toBe('claude-code-plugin');
   });
 });

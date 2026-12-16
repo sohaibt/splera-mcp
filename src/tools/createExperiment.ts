@@ -35,7 +35,7 @@ interface CreateExperimentArgs {
   variants: VariantInput[];
   metrics: MetricInput[];
   decision_mode?: 'quick_decision' | 'rigorous' | 'bandit';
-  platform?: 'replit' | 'lovable' | 'bolt' | 'claude_design' | 'other';
+  platform?: 'replit' | 'lovable' | 'bolt' | 'other';
 }
 
 /**
@@ -119,7 +119,7 @@ export const createExperimentTool: Tool = {
       },
       platform: {
         type: 'string',
-        enum: ['replit', 'lovable', 'bolt', 'claude_design', 'other'],
+        enum: ['replit', 'lovable', 'bolt', 'other'],
         default: 'other',
       },
     },

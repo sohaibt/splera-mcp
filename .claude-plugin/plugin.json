@@ -1,0 +1,29 @@
+{
+  "name": "splera",
+  "displayName": "Splera",
+  "version": "0.1.6",
+  "description": "A/B testing from Claude Code: create an experiment, add the SDK, read Bayesian results, and ship the winner without a redeploy.",
+  "author": {
+    "name": "Splera",
+    "email": "team@splera.app",
+    "url": "https://splera.ai"
+  },
+  "homepage": "https://splera.ai/mcp",
+  "repository": "https://github.com/sohaibt/splera-mcp",
+  "license": "MIT",
+  "keywords": ["ab-testing", "experiments", "split-testing", "bayesian", "mcp", "splera"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://splera.ai/docs/mcp",
+  "supportUrl": "https://splera.ai/contact",
+  "privacyPolicyUrl": "https://splera.ai/privacy",
+  "termsOfServiceUrl": "https://splera.ai/terms",
+  "network": { "hosts": ["splera.app", "registry.npmjs.org"] },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Splera API key",
+      "description": "Starts with splera_live_. Generate one at https://splera.ai/mcp/setup.",
+      "sensitive": true
+    }
+  }
+}

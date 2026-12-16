@@ -110,3 +110,13 @@ describe('httpStatusToSpleraCode', () => {
     }
   });
 });
+
+describe('API key hints', () => {
+  it('tell plugin users to run plugin configure and everyone else to set SPLERA_API_KEY', () => {
+    for (const code of ['SPLERA_API_KEY_MISSING', 'SPLERA_INVALID_API_KEY']) {
+      expect(HINTS[code]).toContain('/plugin configure splera@splera');
+      expect(HINTS[code]).toContain('SPLERA_API_KEY');
+      expect(HINTS[code]).toContain('https://splera.ai/mcp/setup');
+    }
+  });
+});
