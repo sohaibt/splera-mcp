@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { buildInstallSnippet } from '../installSnippet.js';
-// The web dashboard's snippet is the proven one; the MCP must hand out the same code.
-import { buildScriptTag } from '../../../web/src/pages/experiments/lib/installPrompts.js';
+
+// The web dashboard lives in the Splera monorepo. The published MCP repo does
+// not include that sibling package, so the byte-for-byte check runs only when
+// the dashboard helper is available.
+const webSnippet = await import('../../../web/src/pages/experiments/lib/installPrompts.js').catch(
+  () => null
+);
 
 const variants = [
   { id: 'control', name: 'Blue "button"', is_control: true },
@@ -11,7 +16,7 @@ const variants = [
 
 describe('buildInstallSnippet', () => {
   for (const mode of ['quick_decision', 'bandit'] as const) {
-    it(`matches the web dashboard snippet byte for byte (${mode})`, () => {
+    it.skipIf(!webSnippet)(`matches the web dashboard snippet byte for byte (${mode})`, () => {
       const exp = {
         id: 'f02c0eea-a7cd-4016-97bc-646f93cb07ea',
         variants,
@@ -19,7 +24,9 @@ describe('buildInstallSnippet', () => {
         decision_mode: mode,
       };
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      expect(buildInstallSnippet(exp.id, variants, 'cta_clicked', mode)).toBe(buildScriptTag(exp as any));
+      expect(buildInstallSnippet(exp.id, variants, 'cta_clicked', mode)).toBe(
+        webSnippet!.buildScriptTag(exp as any)
+      );
     });
   }
 

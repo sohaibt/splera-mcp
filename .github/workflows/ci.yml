@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22", "24"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Pack dry-run
+        run: |
+          npm pack --dry-run 2>&1 | tee /tmp/splera-pack.txt
+          grep -q 'dist/index.js' /tmp/splera-pack.txt
+          grep -q 'README.md' /tmp/splera-pack.txt
+          grep -q 'LICENSE' /tmp/splera-pack.txt
+          grep -q 'package.json' /tmp/splera-pack.txt
+          test -f dist/index.js
+          head -n 1 dist/index.js | grep -q '^#!/usr/bin/env node'
